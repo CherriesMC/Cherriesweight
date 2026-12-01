@@ -49,8 +49,8 @@ val sourcesJar by tasks.existing(AbstractArchiveTask::class) {
 }
 
 gradlePlugin {
-    website.set("https://github.com/LeavesMC/leavesweight")
-    vcsUrl.set("https://github.com/LeavesMC/leavesweight")
+    website.set("https://github.com/CherriesMC/Cherriesweight")
+    vcsUrl.set("https://github.com/CherriesMC/Cherriesweight")
 }
 
 val shadowJar by tasks.existing(ShadowJar::class) {
@@ -93,21 +93,16 @@ val shadowJar by tasks.existing(ShadowJar::class) {
     }
 }
 
-val isSnapshot = project.version.toString().endsWith("-SNAPSHOT")
 
 publishing {
     repositories {
-        val url = if (isSnapshot) {
-            "https://repo.leavesmc.org/snapshots/"
-        } else {
-            "https://repo.leavesmc.org/releases/"
-        }
-
-        maven(url) {
-            name = "leaves"
-            credentials(PasswordCredentials::class) {
-                username = System.getenv("LEAVES_USERNAME")
-                password = System.getenv("LEAVES_PASSWORD")
+        maven(System.getenv("CHERRIES_MAVEN_URL") ?: "https://repo.endlessmc.org/") {
+            name = "cherries"
+            if (System.getenv("CHERRIES_MAVEN_USERNAME") != null) {
+                credentials(PasswordCredentials::class) {
+                    username = System.getenv("CHERRIES_MAVEN_USERNAME")
+                    password = System.getenv("CHERRIES_MAVEN_PASSWORD")
+                }
             }
         }
     }
@@ -122,11 +117,11 @@ publishing {
 }
 
 fun MavenPom.pomConfig() {
-    val repoPath = "LeavesMC/leavesweight"
+    val repoPath = "CherriesMC/Cherriesweight"
     val repoUrl = "https://github.com/$repoPath"
 
-    name.set("leavesweight")
-    description.set("Gradle plugin for the LeavesMC project")
+    name.set("cherriesweight")
+    description.set("Gradle plugin for the CherriesMC project")
     url.set(repoUrl)
     inceptionYear.set("2020")
 
