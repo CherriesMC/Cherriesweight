@@ -54,7 +54,22 @@ jobs:
         env:
           MAVEN_DEPLOY_TOKEN: ${{ secrets.MAVEN_DEPLOY_TOKEN }}
         run: |
-          git clone "https://OutHimic:${MAVEN_DEPLOY_TOKEN}@hub.eventuath.com/CherriesMC/Cherriesweight.git" .
+          set -e
+          cloned=0
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/cherries-src
+            if git clone "https://OutHimic:${MAVEN_DEPLOY_TOKEN}@hub.eventuath.com/CherriesMC/Cherriesweight.git" /tmp/cherries-src; then
+              cloned=1
+              break
+            fi
+            echo "clone failed, retry ${i}"
+            sleep 15
+          done
+          if [ "${cloned}" != "1" ]; then
+            echo "Failed to clone Cherriesweight repository" >&2
+            exit 1
+          fi
+          cp -a /tmp/cherries-src/. .
           git checkout "${GITHUB_SHA}"
 
       - name: Publish to staging
