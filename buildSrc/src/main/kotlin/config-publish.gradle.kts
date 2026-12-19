@@ -94,6 +94,21 @@ val shadowJar by tasks.existing(ShadowJar::class) {
 }
 
 
+tasks.withType<Jar>().configureEach {
+    from(rootProject.file("license/LGPLv2.1.txt")) {
+        into("META-INF")
+        rename { "LICENSE-LGPLv2.1.txt" }
+    }
+    from(rootProject.file("license/copyright.txt")) {
+        into("META-INF")
+        rename { "NOTICE-paperweight.txt" }
+    }
+    from(rootProject.file("NOTICE")) {
+        into("META-INF")
+        rename { "NOTICE-cherriesweight.txt" }
+    }
+}
+
 publishing {
     repositories {
         maven(System.getenv("CHERRIES_MAVEN_URL") ?: "https://repo.endlessmc.org/") {
@@ -127,8 +142,8 @@ fun MavenPom.pomConfig() {
 
     licenses {
         license {
-            name.set("LGPLv2.1")
-            url.set("$repoUrl/blob/master/license/LGPLv2.1.txt")
+            name.set("LGPL-2.1-only")
+            url.set("$repoUrl/blob/cherries/1.21.8/license/LGPLv2.1.txt")
             distribution.set("repo")
         }
     }

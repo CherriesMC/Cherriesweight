@@ -1,6 +1,6 @@
 ## cherriesweight
 
-**IMPORTANT: cherriesweight is a branch of paperweight, dedicated to providing more user-friendly development tools for CherriesMC. It is open source and follows the LGPL2.1 license.**
+**IMPORTANT: cherriesweight is a modified fork of [PaperMC/paperweight](https://github.com/PaperMC/paperweight), dedicated to providing more user-friendly development tools for CherriesMC. It is open source and follows the LGPL-2.1-only license. See [NOTICE](NOTICE) for the modification notice and [license/LGPLv2.1.txt](license/LGPLv2.1.txt) for the license text.**
 
 `cherriesweight` consists of only one Gradle plugins now:
 - `cherriesweight-patcher`: Used to create Cherries or other `cherriesweight-patcher`-based forks

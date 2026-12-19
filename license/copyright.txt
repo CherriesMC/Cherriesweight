@@ -1,7 +1,11 @@
-paperweight is a Gradle plugin for the PaperMC project.
+cherriesweight is a fork of paperweight, a Gradle plugin for the PaperMC project.
 
 Copyright (c) 2023 Kyle Wood (DenWav)
                    Contributors
+Copyright (c) 2026 CherriesMC contributors
+
+Modifications by CherriesMC since 2026 include rebranding to cherriesweight and
+Cherries-specific Gradle plugin changes. See the repository history for details.
 
 This library is free software; you can redistribute it and/or
 modify it under the terms of the GNU Lesser General Public
